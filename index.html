@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Reflexionar II — Capítulo 10: Corazón de Gratitud</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:'Segoe UI',system-ui,sans-serif;
+    color:#FFFDF9;
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+      radial-gradient(circle at 50% 14%, rgba(255,224,130,0.48) 0%, transparent 48%),
+      radial-gradient(circle at 18% 82%, rgba(255,140,211,0.55) 0%, transparent 50%),
+      radial-gradient(circle at 82% 75%, rgba(255,182,193,0.45) 0%, transparent 48%),
+      linear-gradient(160deg,#7A1C54 0%,#B83280 45%,#FF8CD3 100%);
+    position:relative;
+  }
+  .sky-garden{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .gold-spark{
+    position:absolute;color:#FFF59D;
+    text-shadow:0 0 10px #FFD166,0 0 22px #FFFFFF;
+    animation:twinkleStar 3s infinite ease-in-out;
+  }
+  @keyframes twinkleStar{
+    0%,100%{opacity:.25;transform:scale(.7) rotate(0deg)}
+    50%{opacity:1;transform:scale(1.38) rotate(25deg)}
+  }
+  .floating-petal{
+    position:absolute;font-size:20px;opacity:.85;
+    filter:drop-shadow(0 4px 12px rgba(255,215,102,0.7));
+    animation:driftPetal 13s infinite linear;
+  }
+  @keyframes driftPetal{
+    0%{transform:translateY(105vh) rotate(0deg) translateX(0);opacity:0}
+    15%{opacity:.9}
+    85%{opacity:.9}
+    100%{transform:translateY(-10vh) rotate(360deg) translateX(45px);opacity:0}
+  }
+  .sun-halo{
+    position:fixed;top:14%;left:50%;transform:translate(-50%,-50%);
+    width:520px;height:520px;border-radius:50%;
+    border:1.5px solid rgba(255,235,150,0.42);
+    box-shadow:0 0 55px rgba(255,214,102,0.35),inset 0 0 45px rgba(255,140,211,0.35);
+    pointer-events:none;z-index:0;
+    animation:breatheSun 6s infinite alternate ease-in-out;
+  }
+  @keyframes breatheSun{from{transform:translate(-50%,-50%) scale(.95)}to{transform:translate(-50%,-50%) scale(1.06)}}
+
+  .wrap{position:relative;z-index:5;max-width:860px;margin:28px auto 60px;padding:0 16px}
+  .card-temple{
+    background:rgba(92,18,62,0.68);
+    backdrop-filter:blur(16px);
+    border:2px solid #FFD166;
+    border-radius:30px;
+    padding:32px 28px 36px;
+    box-shadow:0 22px 60px rgba(74,14,49,0.45),inset 0 0 32px rgba(255,215,102,0.22);
+  }
+  .ornament-top{
+    text-align:center;font-size:20px;letter-spacing:4px;color:#FFD166;
+    text-shadow:0 0 14px rgba(255,209,102,0.9);margin-bottom:4px;
+  }
+  .kicker{
+    text-align:center;font-size:11.5px;font-weight:800;letter-spacing:3px;
+    text-transform:uppercase;color:#FFE4F4;margin-bottom:6px;
+  }
+  h1{
+    text-align:center;font-family:Georgia,serif;font-size:2.45rem;margin:0 0 10px;
+    color:#FFFDF9;letter-spacing:1.5px;
+    text-shadow:0 0 22px rgba(255,209,102,0.75);
+  }
+  .lead{
+    text-align:center;font-family:Georgia,serif;font-style:italic;
+    font-size:1.12rem;color:#FFF0F8;max-width:630px;margin:0 auto 20px;line-height:1.55;
+  }
+
+  .voice-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:24px}
+  .v-btn{
+    padding:10px 22px;border-radius:26px;
+    border:1.5px solid #FFD166;
+    background:linear-gradient(135deg,rgba(255,255,255,0.18),rgba(255,140,211,0.22));
+    color:#FFFDF9;font-size:13px;font-weight:700;cursor:pointer;
+    transition:all .25s ease;box-shadow:0 4px 16px rgba(74,14,49,0.28);
+  }
+  .v-btn:hover{
+    transform:translateY(-2px);
+    background:linear-gradient(135deg,#FFD166,#F59E0B);color:#5C123E;
+    box-shadow:0 0 24px rgba(255,209,102,0.9);
+  }
+  .v-btn.glow{
+    background:linear-gradient(135deg,#FFD166,#F59E0B);color:#5C123E;
+    border-color:#FFFDF9;box-shadow:0 0 28px #FFD166,0 0 42px rgba(255,140,211,0.85);
+  }
+
+  /* 5 Corazones de Oro y Rosa Interactivos */
+  .hearts-bar{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+  .heart-gem{
+    width:52px;height:52px;border-radius:50%;
+    border:2px solid rgba(255,209,102,0.75);
+    background:rgba(255,255,255,0.12);
+    color:#FFD166;font-weight:800;font-size:15px;
+    cursor:pointer;transition:all .3s ease;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    line-height:1.1;box-shadow:0 4px 14px rgba(74,14,49,0.3);
+  }
+  .heart-gem:hover{transform:scale(1.14);border-color:#FFFDF9}
+  .heart-gem.lit{
+    background:radial-gradient(circle at 30% 30%,#FFFDF9,#FFD166 55%,#F59E0B 100%);
+    color:#5C123E;border-color:#FFFDF9;
+    box-shadow:0 0 22px #FFD166,0 0 38px rgba(255,140,211,0.95);
+    transform:scale(1.12);
+  }
+  .heart-gem.current{outline:3px solid #FF8CD3;outline-offset:3px}
+
+  .stage-box{
+    background:linear-gradient(160deg,rgba(255,255,255,0.16),rgba(255,140,211,0.12));
+    border:1.8px solid #FFD166;border-radius:24px;
+    padding:24px 22px;
+    box-shadow:0 12px 34px rgba(74,14,49,0.32),inset 0 0 22px rgba(255,215,102,0.18);
+  }
+  .badge{
+    display:inline-block;
+    background:linear-gradient(135deg,#FFD166,#F59E0B);
+    color:#5C123E;font-size:11.5px;font-weight:800;
+    padding:5px 14px;border-radius:16px;letter-spacing:1px;
+    margin-bottom:10px;text-transform:uppercase;
+  }
+  .q-title{
+    font-family:Georgia,serif;font-size:1.35rem;font-weight:700;
+    color:#FFFDF9;line-height:1.4;margin-bottom:14px;
+  }
+  textarea{
+    width:100%;min-height:120px;
+    border:1.5px solid rgba(255,209,102,0.75);
+    border-radius:16px;padding:14px 16px;
+    font-family:inherit;font-size:15px;color:#4A0E31;
+    background:rgba(255,253,249,0.97);
+    resize:vertical;outline:none;transition:.25s;
+  }
+  textarea:focus{border-color:#FF8CD3;box-shadow:0 0 24px rgba(255,140,211,0.85)}
+  .nav-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .btn-nav{
+    padding:10px 20px;border-radius:22px;font-size:13px;font-weight:700;
+    cursor:pointer;transition:.25s;border:1.5px solid #FFD166;
+    background:rgba(255,255,255,0.14);color:#FFFDF9;
+  }
+  .btn-nav:hover{background:rgba(255,140,211,0.35)}
+  .btn-gold{
+    padding:11px 24px;border-radius:24px;font-size:13.5px;font-weight:800;
+    cursor:pointer;border:2px solid #FFFDF9;
+    background:linear-gradient(135deg,#FFD166,#F59E0B);
+    color:#5C123E;box-shadow:0 0 22px rgba(255,209,102,0.85);transition:.25s;
+  }
+  .btn-gold:hover{transform:scale(1.05);box-shadow:0 0 32px #FFD166}
+
+  .summary-box{display:none;margin-top:18px}
+  .sum-card{
+    background:rgba(255,253,249,0.97);color:#4A0E31;
+    border-left:5px solid #FF8CD3;border-radius:14px;
+    padding:14px 16px;margin-bottom:12px;
+  }
+  .sum-card strong{display:block;font-size:14.5px;color:#831843;margin-bottom:5px}
+  .sum-card p{margin:0;font-size:14px;color:#374151;white-space:pre-wrap}
+
+  .ornament-bottom{text-align:center;font-size:20px;letter-spacing:4px;color:#FFD166;margin:22px 0 16px}
+  .footer-acts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .burst-leaf{
+    position:fixed;font-size:18px;pointer-events:none;z-index:999;
+    text-shadow:0 0 10px #FFD166;
+    animation:popLeaf .85s ease-out forwards;
+  }
+  @keyframes popLeaf{
+    0%{opacity:1;transform:translate(0,0) scale(1.2) rotate(0deg)}
+    100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0) rotate(180deg)}
+  }
+  @media print{
+    .sky-garden,.sun-halo,.voice-row,.hearts-bar,#stage-box,.footer-acts{display:none!important}
+    body{background:#fff;color:#000}
+    .card-temple{background:#fff;border:2px solid #D8AB4E;box-shadow:none}
+    h1,.kicker,.ornament-top,.ornament-bottom{color:#831843;text-shadow:none}
+    .lead{color:#374151}
+    .summary-box{display:block!important}
+  }
+</style>
+</head>
+<body>
+<div class="sky-garden" id="garden"></div>
+<div class="sun-halo"></div>
+
+<div class="wrap">
+  <div class="card-temple">
+    <div class="ornament-top">🌸 ♡ 🌸</div>
+    <div class="kicker">✦ Capítulo 10 • Reflexión 2: Corazón de Gratitud ✦</div>
+    <h1>Para reflexionar</h1>
+    <p class="lead">Tómate unos minutos para pensar en estas preguntas. Si lo deseas, escribe tus respuestas.</p>
+
+    <div class="voice-row">
+      <button id="btn-es" class="v-btn" onclick="speakGuide('es')">🎙️ Escuchar guía (Español)</button>
+      <button id="btn-en" class="v-btn" onclick="speakGuide('en')">🎙️ Listen Guide (English)</button>
+      <button class="v-btn" onclick="toggleSummary()" id="btn-view">📜 Ver mis 5 respuestas juntas</button>
+    </div>
+
+    <div class="hearts-bar" id="hearts-bar"></div>
+    <div id="stage-box" class="stage-box">
+      <div class="badge" id="q-badge">♡ Corazón 1 de 5</div>
+      <div class="q-title" id="q-title"></div>
+      <textarea id="q-input" oninput="saveAnswer()" placeholder="Escribe aquí con gratitud y sinceridad..."></textarea>
+      <div class="nav-row">
+        <button class="btn-nav" onclick="moveStep(-1)">← Anterior</button>
+        <button class="btn-gold" onclick="bloomAndNext(event)">♡ Encender corazón y continuar →</button>
+      </div>
+    </div>
+
+    <div id="summary-box" class="summary-box"></div>
+
+    <div class="ornament-bottom">🌸 ♡ 🌸</div>
+
+    <div class="footer-acts">
+      <button class="btn-nav" onclick="resetGarden(event)">🧹 Reiniciar respuestas</button>
+      <button class="btn-gold" onclick="printPDF(event)">✨ Guardar / Imprimir mi Reflexión en PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS_R2 = [
+  "¿Cuál es uno de mis primeros recuerdos de agradecimiento?",
+  "¿Por qué motivos me siento agradecido(a) hoy?",
+  "¿Qué aprendizaje importante me han dejado mis experiencias de vida?",
+  "¿Qué valoro y agradezco de lo que tengo en este momento?",
+  "¿Qué espero construir o fortalecer en mi vida a partir de lo que he aprendido?"
+];
+
+let stepIdx = 0;
+let savedAnswers = JSON.parse(localStorage.getItem('cap10_ref2_rose') || '["","","","",""]');
+let showSummaryMode = false;
+
+const garden = document.getElementById('garden');
+for (let i = 0; i < 36; i++) {
+  const sp = document.createElement('div');
+  sp.className = 'gold-spark';
+  sp.textContent = i % 3 === 0 ? '✦' : '✧';
+  sp.style.fontSize = (11 + Math.random() * 13).toFixed(0) + 'px';
+  sp.style.left = (2 + Math.random() * 96) + '%';
+  sp.style.top = (3 + Math.random() * 94) + '%';
+  sp.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
+  garden.appendChild(sp);
+}
+for (let i = 0; i < 16; i++) {
+  const pt = document.createElement('div');
+  pt.className = 'floating-petal';
+  pt.textContent = i % 2 === 0 ? '🌸' : '✨';
+  pt.style.left = (3 + Math.random() * 94) + '%';
+  pt.style.animationDuration = (10 + Math.random() * 8).toFixed(1) + 's';
+  pt.style.animationDelay = (Math.random() * 10).toFixed(1) + 's';
+  garden.appendChild(pt);
+}
+
+function harpChime() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(528, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(1056, ctx.currentTime + 0.26);
+    g.gain.setValueAtTime(0.07, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.36);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.36);
+  } catch (e) {}
+}
+
+function bloomBurst(ev) {
+  harpChime();
+  const x = ev ? ev.clientX : window.innerWidth / 2;
+  const y = ev ? ev.clientY : window.innerHeight / 2;
+  const items = ['✦', '♡', '🌸', '✧'];
+  for (let i = 0; i < 14; i++) {
+    const el = document.createElement('div');
+    el.className = 'burst-leaf';
+    el.textContent = items[i % items.length];
+    el.style.color = i % 2 === 0 ? '#FFD166' : '#FF8CD3';
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    const ang = (Math.PI * 2 * i) / 14;
+    const dist = 42 + Math.random() * 68;
+    el.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+    el.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 860);
+  }
+}
+
+function renderHearts() {
+  const bar = document.getElementById('hearts-bar');
+  bar.innerHTML = '';
+  QUESTIONS_R2.forEach((_, idx) => {
+    const h = document.createElement('button');
+    const isLit = savedAnswers[idx].trim().length > 2;
+    h.className = 'heart-gem' + (isLit ? ' lit' : '') + (idx === stepIdx && !showSummaryMode ? ' current' : '');
+    h.innerHTML = `<span style="font-size:14px">${isLit ? '♥' : '♡'}</span><span style="font-size:11px">${idx + 1}</span>`;
+    h.title = 'Ir a la pregunta ' + (idx + 1);
+    h.onclick = (e) => {
+      bloomBurst(e);
+      if (showSummaryMode) toggleSummary();
+      stepIdx = idx;
+      renderStage();
+    };
+    bar.appendChild(h);
+  });
+}
+
+function renderStage() {
+  document.getElementById('q-badge').textContent = `♡ Corazón ${stepIdx + 1} de 5`;
+  document.getElementById('q-title').textContent = `♡ ${QUESTIONS_R2[stepIdx]}`;
+  document.getElementById('q-input').value = savedAnswers[stepIdx] || '';
+  renderHearts();
+}
+
+function saveAnswer() {
+  savedAnswers[stepIdx] = document.getElementById('q-input').value;
+  localStorage.setItem('cap10_ref2_rose', JSON.stringify(savedAnswers));
+  renderHearts();
+}
+
+function moveStep(dir) {
+  saveAnswer();
+  stepIdx = (stepIdx + dir + QUESTIONS_R2.length) % QUESTIONS_R2.length;
+  renderStage();
+}
+
+function bloomAndNext(ev) {
+  saveAnswer();
+  bloomBurst(ev);
+  if (stepIdx < QUESTIONS_R2.length - 1) {
+    stepIdx++;
+    renderStage();
+  } else {
+    toggleSummary();
+  }
+}
+
+function buildSummary() {
+  const box = document.getElementById('summary-box');
+  box.innerHTML = QUESTIONS_R2.map((q, i) => `
+    <div class="sum-card">
+      <strong>♡ ${q}</strong>
+      <p>${savedAnswers[i].trim() ? savedAnswers[i] : '— Aún sin responder —'}</p>
+    </div>
+  `).join('');
+}
+
+function toggleSummary() {
+  saveAnswer();
+  showSummaryMode = !showSummaryMode;
+  const st = document.getElementById('stage-box');
+  const sm = document.getElementById('summary-box');
+  const btn = document.getElementById('btn-view');
+  if (showSummaryMode) {
+    buildSummary();
+    st.style.display = 'none';
+    sm.style.display = 'block';
+    btn.textContent = '✨ Volver a los corazones interactivos';
+  } else {
+    st.style.display = 'block';
+    sm.style.display = 'none';
+    btn.textContent = '📜 Ver mis 5 respuestas juntas';
+  }
+  renderHearts();
+}
+
+function resetGarden(ev) {
+  bloomBurst(ev);
+  savedAnswers = ["","","","",""];
+  localStorage.removeItem('cap10_ref2_rose');
+  stepIdx = 0;
+  if (showSummaryMode) toggleSummary();
+  renderStage();
+}
+
+function printPDF(ev) {
+  saveAnswer();
+  buildSummary();
+  bloomBurst(ev);
+  setTimeout(() => window.print(), 280);
+}
+
+let activeLang = null;
+function pickColombianVoice(lang) {
+  const vs = window.speechSynthesis.getVoices();
+  if (lang === 'es') {
+    return vs.find(v => /salom[eé]|ximena|soledad/i.test(v.name) && v.lang.includes('CO'))
+      || vs.find(v => v.lang.includes('es-CO') && !/gonzalo|male|hombre/i.test(v.name))
+      || vs.find(v => /dalia|paulina|paloma|elena|camila|lupe|mia|google español/i.test(v.name))
+      || vs.find(v => v.lang.startsWith('es'));
+  }
+  return vs.find(v => /ava|emma|jenny|aria|samantha|victoria|zira|google us english/i.test(v.name))
+    || vs.find(v => v.lang.startsWith('en'));
+}
+
+function speakGuide(lang) {
+  if (!('speechSynthesis' in window)) return;
+  const bEs = document.getElementById('btn-es');
+  const bEn = document.getElementById('btn-en');
+  bEs.classList.remove('glow');
+  bEn.classList.remove('glow');
+
+  if (window.speechSynthesis.speaking && activeLang === lang) {
+    window.speechSynthesis.cancel();
+    activeLang = null;
+    return;
+  }
+  window.speechSynthesis.cancel();
+  harpChime();
+
+  const txtES = 'Para reflexionar... Tómate unos minutos para pensar en estas preguntas... Si lo deseas, escribe tus respuestas... Primera... ¿Cuál es uno de mis primeros recuerdos de agradecimiento?... Segunda... ¿Por qué motivos me siento agradecido o agradecida hoy?... Tercera... ¿Qué aprendizaje importante me han dejado mis experiencias de vida?... Cuarta... ¿Qué valoro y agradezco de lo que tengo en este momento?... Quinta... ¿Qué espero construir o fortalecer en mi vida a partir de lo que he aprendido?';
+
+  const txtEN = 'Time to reflect... Take a few minutes to think about these questions... If you wish, write down your answers... First... What is one of my earliest memories of gratitude?... Second... What reasons do I feel grateful for today?... Third... What important lessons have my life experiences left me?... Fourth... What do I value and feel grateful for in what I have right now?... Fifth... What do I hope to build or strengthen in my life from what I have learned?';
+
+  const u = new SpeechSynthesisUtterance(lang === 'es' ? txtES : txtEN);
+  u.lang = lang === 'es' ? 'es-CO' : 'en-US';
+  u.rate = 0.89;
+  u.pitch = 1.12;
+  const v = pickColombianVoice(lang);
+  if (v) u.voice = v;
+
+  (lang === 'es' ? bEs : bEn).classList.add('glow');
+  activeLang = lang;
+  u.onend = () => {
+    bEs.classList.remove('glow');
+    bEn.classList.remove('glow');
+    activeLang = null;
+  };
+  window.speechSynthesis.speak(u);
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+renderStage();
+</script>
+</body>
+</html>
